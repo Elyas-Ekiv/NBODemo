@@ -1,0 +1,68 @@
+:root {
+  --nbo-blue: #0055a4;
+  --nbo-blue-deep: #003d7a;
+  --nbo-blue-light: #1a6bb8;
+  --gold: #c9a227;
+  --gold-soft: #d4b84a;
+  --green: #16a34a;
+  --green-bright: #22c55e;
+  --teams-purple: #6264a7;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --page-navy: #001a33;
+  --page-teal: #003d38;
+  --phone-w: 268px;
+  --phone-h: 560px;
+  --radius: 14px;
+  --shadow-phone: 0 28px 60px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.25);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.45;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  color: #fff;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0, 100, 90, 0.45), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(0, 70, 120, 0.5), transparent 50%),
+    linear-gradient(145deg, var(--page-navy) 0%, #002844 45%, var(--page-teal) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
