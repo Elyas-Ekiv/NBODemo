@@ -16,15 +16,14 @@ Open [http://localhost:5173](http://localhost:5173).
 In Dokploy, create a **Compose** application pointing at this repo.
 
 - Compose file: `docker-compose.yml`
-- Build context: repository root
-- Port: **80** (service `nbodemo`)
+- Service: `nbodemo`
+- Container port: **80** (exposed only — no host `80:80` bind; Dokploy proxy owns :80)
+- In Dokploy Domains: attach your domain to service `nbodemo` / port `80`
 - Health check: `GET /health` → `ok`
 
 ```bash
 docker compose up -d --build
 ```
-
-Optional: map a custom host port in Dokploy (e.g. `8080:80`) by editing the `ports` section.
 
 No environment variables required.
 

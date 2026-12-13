@@ -6,8 +6,10 @@ services:
     image: nbodemo:latest
     container_name: nbodemo
     restart: unless-stopped
-    ports:
-      - "80:80"
+    # Dokploy Traefik/proxy owns host :80 — do not publish host ports here.
+    # Point the Dokploy domain at this service on container port 80.
+    expose:
+      - "80"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
       interval: 30s
