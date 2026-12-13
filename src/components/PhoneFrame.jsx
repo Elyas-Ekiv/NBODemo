@@ -17,6 +17,7 @@ export default function PhoneFrame({
         </button>
       )}
       <div className="phone">
+        <div className="phone-glow" aria-hidden />
         <div className="phone-silhouette">
           <span className="phone-btn phone-btn--silent" aria-hidden />
           <span className="phone-btn phone-btn--vol-up" aria-hidden />
@@ -30,6 +31,7 @@ export default function PhoneFrame({
             <div className="phone-home-indicator" />
           </div>
         </div>
+        <div className="phone-reflection" aria-hidden />
       </div>
     </div>
   )

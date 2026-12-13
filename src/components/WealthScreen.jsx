@@ -27,22 +27,29 @@ function Sparkline() {
     <svg className="sparkline" viewBox="0 0 160 56" preserveAspectRatio="none" aria-hidden>
       <defs>
         <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#22c55e" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+          <stop offset="0%" stopColor="#4ade80" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#4ade80" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="sparkStroke" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#86efac" />
+          <stop offset="100%" stopColor="#22c55e" />
         </linearGradient>
       </defs>
       <path
+        className="spark-fill"
         d="M0 42 L18 38 L36 40 L54 28 L72 32 L90 18 L108 22 L126 12 L144 16 L160 8 V56 H0 Z"
         fill="url(#sparkFill)"
       />
       <path
+        className="spark-line"
         d="M0 42 L18 38 L36 40 L54 28 L72 32 L90 18 L108 22 L126 12 L144 16 L160 8"
         fill="none"
-        stroke="#22c55e"
-        strokeWidth="2.5"
+        stroke="url(#sparkStroke)"
+        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      <circle className="spark-dot" cx="160" cy="8" r="3.5" fill="#86efac" />
     </svg>
   )
 }

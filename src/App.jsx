@@ -9,6 +9,7 @@ import './App.css'
 const PILLARS = [
   {
     id: 'wealth',
+    step: '01',
     title: { en: 'Wealth Management', ar: 'إدارة الثروة' },
     copy: {
       en: 'MSX / regional pulse + portfolio impact prompts',
@@ -17,6 +18,7 @@ const PILLARS = [
   },
   {
     id: 'retail',
+    step: '02',
     title: { en: 'Retail Market Bytes', ar: 'بايتات سوق التجزئة' },
     copy: {
       en: '“What does this mean to you?” → best-fit NBO offers',
@@ -25,6 +27,7 @@ const PILLARS = [
   },
   {
     id: 'teams',
+    step: '03',
     title: { en: 'Teams Intelligence Bot', ar: 'بوت ذكاء Teams' },
     copy: {
       en: 'Corporate · Retail Cards · Strategy role lenses',
@@ -64,44 +67,51 @@ export default function App() {
     >
       <div className="ambient ambient-a" aria-hidden />
       <div className="ambient ambient-b" aria-hidden />
+      <div className="grid-wash" aria-hidden />
 
       <div className="top-bar">
         <span className="hack-pill">
-          {rtl ? 'هاكاثون البنك الوطني ٢٠٢٦ · عرض تجريبي' : 'NBO Hackathon 2026 · Live Prototype'}
+          {rtl ? 'هاكاثون البنك الوطني ٢٠٢٦ · عرض حي' : 'NBO Hackathon 2026 · Live Prototype'}
         </span>
         <div className="lang-toggle" role="group" aria-label="Language">
-          <button
-            type="button"
-            className={lang === 'en' ? 'is-on' : ''}
-            onClick={() => setLang('en')}
-          >
+          <button type="button" className={lang === 'en' ? 'is-on' : ''} onClick={() => setLang('en')}>
             EN
           </button>
-          <button
-            type="button"
-            className={lang === 'ar' ? 'is-on' : ''}
-            onClick={() => setLang('ar')}
-          >
+          <button type="button" className={lang === 'ar' ? 'is-on' : ''} onClick={() => setLang('ar')}>
             عربي
           </button>
         </div>
       </div>
 
       <header className="page-header">
+        <div className="brand-row">
+          <span className="brand-chip brand-chip--nbo">NBO</span>
+          <span className="brand-x" aria-hidden>
+            ×
+          </span>
+          <span className="brand-chip brand-chip--alsahm">
+            AlSahm <em>السهم</em>
+          </span>
+        </div>
         <p className="eyebrow">
-          {rtl ? 'السهم × البنك الوطني العماني' : 'AlSahm (السهم) × National Bank of Oman'}
+          {rtl ? 'محرك أخبار وذكاء السوق ثنائي السطح' : 'Dual-Surface Market Intelligence & News Engine'}
         </p>
-        <h1>{rtl ? 'محرك أخبار وذكاء السوق ثنائي السطح' : 'Dual-Surface Market Intelligence & News Engine'}</h1>
+        <h1>
+          {rtl
+            ? 'عُمان والإقليم والعالم — داخل تطبيق البنك وTeams'
+            : 'Oman, Regional & Global Intelligence Inside NBO'}
+        </h1>
         <p className="subtitle">
           {rtl
-            ? 'عُمان والإقليم والعالم — بطاقات أخبار تغذي تطبيق عملاء البنك ومساحة Microsoft Teams الداخلية'
-            : 'Oman, Regional & Global news cards powering NBO’s customer mobile app and internal Microsoft Teams workspace'}
+            ? 'بطاقات أخبار تغذي تطبيق العملاء ومساحة Microsoft Teams الداخلية — مع «ماذا يعني لك؟» وعروض مناسبة'
+            : 'News cards powering the customer mobile app and internal Microsoft Teams — with “What does this mean to you?” and best-fit offers'}
         </p>
       </header>
 
       <section className="pillar-row" aria-label="Dual-surface pillars">
         {PILLARS.map((p) => (
           <article key={p.id} className="pillar-card">
+            <span className="pillar-step">{p.step}</span>
             <h2>{p.title[lang]}</h2>
             <p>{p.copy[lang]}</p>
           </article>
